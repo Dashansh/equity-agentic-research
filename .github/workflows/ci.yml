@@ -17,10 +17,11 @@ jobs:
       # Unit tests use a fake LLM client: no API key, no network, no spend.
       - run: python -m pytest tests -q
 
-  # Build the image and push it to Amazon ECR. Only on pushes to main, and only if tests passed.
+  # Build the image and push it to Amazon ECR. Only on pushes to main, only if tests passed, and only
+  # when the repo variable AWS_ENABLED is 'true' (unset/false = pushes run tests only, nothing touches AWS).
   build:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_ENABLED == 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write   # lets the job request a GitHub OIDC token (proof of "I am this repo, on main")

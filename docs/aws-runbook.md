@@ -18,7 +18,7 @@ $acct = aws sts get-caller-identity --query Account --output text
 | ECR repository | `aws ecr create-repository --repository-name equity-research --image-scanning-configuration scanOnPush=true --image-tag-mutability IMMUTABLE` and `aws ecr put-lifecycle-policy --repository-name equity-research --lifecycle-policy-text file://infra/ecr-lifecycle.json` |
 | GitHub OIDC provider | `aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com --client-id-list sts.amazonaws.com` |
 | CI role | `infra/iam/*.json` with `ACCOUNT_ID` replaced; `aws iam create-role --role-name github-actions-equity ...` + `aws iam put-role-policy ...` |
-| GitHub variables | `AWS_REGION`, `AWS_ACCOUNT_ID`, `AWS_ROLE_ARN`, `ECR_REPOSITORY`, `EKS_CLUSTER`, `EKS_ENABLED` |
+| GitHub variables | `AWS_ENABLED` (build+push to ECR), `EKS_ENABLED` (deploy), `AWS_REGION`, `AWS_ACCOUNT_ID`, `AWS_ROLE_ARN`, `ECR_REPOSITORY`, `EKS_CLUSTER` |
 
 ## Bring the cluster up
 
@@ -82,6 +82,8 @@ aws cloudformation list-stacks --stack-status-filter CREATE_COMPLETE UPDATE_COMP
 Next day: Billing and Cost Management -> Bills shows no new EKS/EC2/NAT charges.
 
 ## Full cleanup (optional; these cost ~nothing to keep)
+
+First make sure GitHub variable `AWS_ENABLED` is unset or `false`, so pushes stop building images.
 
 ```powershell
 aws ecr delete-repository --repository-name equity-research --force   # images: ~$0.10/GB-month
