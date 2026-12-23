@@ -1,0 +1,13 @@
+# Cluster-scoped, EKS only: applied once by hand (kubectl apply -f k8s/cluster/storageclass-gp3.yaml).
+# A StorageClass tells Kubernetes HOW to create a disk when a PVC asks for one.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: gp3
+provisioner: ebs.csi.aws.com            # the EBS CSI driver add-on creates the disk
+parameters:
+  type: gp3                             # current-generation SSD, cheaper than gp2
+  encrypted: "true"                     # encrypt the disk at rest
+volumeBindingMode: WaitForFirstConsumer # create the disk in the same availability zone as the pod's node
+reclaimPolicy: Delete                   # delete the EBS disk when the PVC is deleted (no orphaned, billing disks)
+allowVolumeExpansion: true

@@ -1,0 +1,25 @@
+# EKS overlay: the base, plus the AWS-specific bits.
+#   kubectl apply -k k8s/overlays/eks
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+# Use the gp3 StorageClass (k8s/cluster/storageclass-gp3.yaml) for the app's disk.
+patches:
+  - target:
+      kind: PersistentVolumeClaim
+      name: equity-data
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: gp3
+
+# The image in ECR. ACCOUNT_ID and the tag are placeholders (the repo is public):
+# CI fills them in with `kustomize edit set image` before deploying; for a manual deploy, edit them
+# locally and don't commit that change.
+images:
+  - name: equity-research
+    newName: ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/equity-research
+    newTag: GIT_SHA

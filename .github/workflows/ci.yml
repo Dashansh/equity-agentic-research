@@ -50,5 +50,43 @@ jobs:
 
       - name: Build and push
         run: |
-          docker build -t "${{ steps.meta.outputs.image }}" .
+          docker build --build-arg APP_VERSION=${{ github.sha }} -t "${{ steps.meta.outputs.image }}" .
           docker push "${{ steps.meta.outputs.image }}"
+
+  # Deploy the image just built to EKS. Only when the repo variable EKS_ENABLED is 'true'
+  # (set it to 'false' while the cluster is deleted, so pushes don't fail).
+  deploy:
+    needs: build
+    if: vars.EKS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    # Never run two deploys at once; a newer push waits for the current deploy to finish.
+    concurrency:
+      group: deploy-eks
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: false
+
+      # Write a kubeconfig for the cluster (needs eks:DescribeCluster). kubectl then authenticates
+      # as this IAM role, which an EKS access entry maps to "edit" rights in namespace equity only.
+      - run: aws eks update-kubeconfig --name "${{ vars.EKS_CLUSTER }}" --region "${{ vars.AWS_REGION }}"
+
+      # Replace the ACCOUNT_ID/GIT_SHA placeholders with the exact image the build job pushed.
+      - name: Point the overlay at the new image
+        working-directory: k8s/overlays/eks
+        run: kustomize edit set image "equity-research=${{ needs.build.outputs.image }}"
+
+      - name: Apply
+        run: kubectl apply -k k8s/overlays/eks
+
+      # Wait until the new pod is Ready (probes passing). Fails the job if it isn't within 5 minutes.
+      - name: Wait for rollout
+        run: kubectl -n equity rollout status deploy/equity-app --timeout=5m

@@ -29,6 +29,10 @@ RUN mkdir -p /app/data /app/logs && chown -R app:app /app/data /app/logs
 
 USER app
 
+# The git commit this image was built from (CI passes --build-arg APP_VERSION=<sha>); shown in the UI.
+ARG APP_VERSION=dev
+ENV APP_VERSION=$APP_VERSION
+
 # Data (SQLite DB, transcript cache) and logs live on volumes so they survive container restarts.
 VOLUME ["/app/data", "/app/logs"]
 EXPOSE 8501
