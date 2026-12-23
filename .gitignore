@@ -1,0 +1,50 @@
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+dist/
+build/
+*.egg-info/
+.venv/
+
+# Dependencies
+node_modules/
+*.lock
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+.cache/
+
+# Secrets
+.env
+secrets/
+# App data
+data/app.db
+data/app.db-*
+.pytest_cache/
+.playwright-mcp/
+.superpowers/
+
+# Personal notes (kept local, never published)
+docs/interview-notes.md
+docs/superpowers/
+commands.txt

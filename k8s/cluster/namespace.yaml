@@ -1,0 +1,6 @@
+# Cluster-scoped: applied once by hand (kubectl apply -f k8s/cluster/namespace.yaml), not by CI.
+# A namespace is a folder for Kubernetes objects; everything for this app lives in "equity".
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: equity

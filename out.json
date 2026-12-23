@@ -1,0 +1,605 @@
+{
+  "ticker": "AAPL",
+  "quarter": "2024Q4",
+  "summary": "Apple reported a September-quarter revenue record of $94.9B (up 6% YoY), with Services at an all-time high of $25B (up 12%) and iPhone at $46.2B (up 6%). Company gross margin was 46.2%, and diluted EPS excluding a one-time $10.2B tax charge was $1.64. December-quarter guidance calls for low- to mid-single-digit revenue growth, Services growth at a double-digit rate similar to fiscal 2024, gross margin of 46% to 47%, and OpEx of $15.3B to $15.5B. Management was upbeat on the Apple Intelligence rollout and the product lineup, but gave little visibility on iPhone demand beyond the current quarter, flagged supply constraints on Pro models in October, and declined to address tariffs or the DOJ case.",
+  "signals": [
+    {
+      "name": "Services Growth Strength",
+      "direction": "positive",
+      "magnitude": "+12% YoY; $25B record",
+      "confidence": 0.9,
+      "evidence": [
+        {
+          "quote": "Services set an all-time revenue record, up 12% year-over-year",
+          "reason": "Explicit record Services growth figure in prepared remarks."
+        },
+        {
+          "quote": "We expect Services revenue to grow double-digits at a rate similar to what we reported in the fiscal year 2024.",
+          "reason": "Guidance that Services growth stays double-digit into December quarter."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "Services set an all-time revenue record, up 12% year-over-year",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "We expect Services revenue to grow double-digits at a rate similar to what we reported in the fiscal year 2024.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "December Quarter Revenue Guidance",
+      "direction": "neutral",
+      "magnitude": "low- to mid-single digits YoY",
+      "confidence": 0.75,
+      "evidence": [
+        {
+          "quote": "We expect our December quarter total company revenue to grow low- to mid-single digits year-over-year.",
+          "reason": "Explicit top-line guide; modest growth, with the call's macro assumption attached."
+        },
+        {
+          "quote": "The color we're providing today assumes that the macroeconomic outlook doesn't worsen from what we are projecting today",
+          "reason": "Guidance is conditioned on macro not worsening."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "We expect our December quarter total company revenue to grow low- to mid-single digits year-over-year.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "The color we're providing today assumes that the macroeconomic outlook doesn't worsen from what we are projecting today",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Gross Margin Strength",
+      "direction": "positive",
+      "magnitude": "46.2% company GM; guide 46%-47%",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "quote": "Company gross margin was 46.2%, near the high end of our guidance range.",
+          "reason": "Reported margin near top of range."
+        },
+        {
+          "quote": "obviously guiding to 46% to 47% for the December quarter",
+          "reason": "Forward margin guide at or above current level."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "Company gross margin was 46.2%, near the high end of our guidance range.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "obviously guiding to 46% to 47% for the December quarter",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Component Cost Mix",
+      "direction": "neutral",
+      "magnitude": "",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "most commodities are going to move down in price, while NAND and DRAM increased during the course of the September quarter",
+          "reason": "Mixed input-cost trend: most commodities falling but memory rising, a partial offset to margins."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "most commodities are going to move down in price, while NAND and DRAM increased during the course of the September quarter",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Apple Intelligence Adoption",
+      "direction": "positive",
+      "magnitude": "18.1 adoption twice as fast as 17.1",
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "quote": "the 18.1 adoption is twice as fast as the 17.1 adoption was in the year-ago quarter",
+          "reason": "Early adoption metric supports upgrade thesis, though very short window."
+        },
+        {
+          "quote": "we believe it's a compelling upgrade reason",
+          "reason": "Management frames AI features as an upgrade driver."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "the 18.1 adoption is twice as fast as the 17.1 adoption was in the year-ago quarter",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we believe it's a compelling upgrade reason",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "iPhone Supply Constraints",
+      "direction": "negative",
+      "magnitude": "",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "we've been constrained in October on the Pro and the Pro Max",
+          "reason": "Pro model supply constraints in early quarter may limit sales, though management expects resolution soon."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "we've been constrained in October on the Pro and the Pro Max",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "China and Emerging Market Demand",
+      "direction": "positive",
+      "magnitude": "Greater China roughly flat YoY; India all-time record",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "quote": "we were relatively flat year-over-year",
+          "reason": "China flat, helped by sequential FX improvement."
+        },
+        {
+          "quote": "we continue to be excited by the enthusiasm we're seeing in India, where we set an all-time revenue record",
+          "reason": "Emerging market strength noted."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "we were relatively flat year-over-year",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we continue to be excited by the enthusiasm we're seeing in India, where we set an all-time revenue record",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Installed Base and Customer Growth",
+      "direction": "positive",
+      "magnitude": "",
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "quote": "Our installed base of active devices reached an all-time high across all products and geographic segments",
+          "reason": "Record installed base supports Services monetization."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "Our installed base of active devices reached an all-time high across all products and geographic segments",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Demand Visibility and Macro Caution",
+      "direction": "negative",
+      "magnitude": "",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "quote": "We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching.",
+          "reason": "Management declined to give iPhone or product-level detail, leaving demand visibility limited."
+        },
+        {
+          "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+          "reason": "Refusal to address tariff exposure is a risk-related gap."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Operating Expense and Capex Investment",
+      "direction": "neutral",
+      "magnitude": "OpEx $14.3B in quarter; Dec-Q guide $15.3B-$15.5B",
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "quote": "We expect OpEx to be between $15.3 billion and $15.5 billion.",
+          "reason": "Step-up in OpEx guided, reflecting AI and R&D investment."
+        },
+        {
+          "quote": "the level of intensity that we're putting into AI has increased a lot",
+          "reason": "AI investment rising; capex amount not quantified."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "We expect OpEx to be between $15.3 billion and $15.5 billion.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "the level of intensity that we're putting into AI has increased a lot",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "name": "Capital Return",
+      "direction": "positive",
+      "magnitude": "$29B returned in quarter; $25B buybacks; net cash $50B",
+      "confidence": 0.85,
+      "evidence": [
+        {
+          "quote": "During the quarter, we returned over $29 billion to shareholders",
+          "reason": "Large shareholder return in the quarter."
+        },
+        {
+          "quote": "if we have excess cash, we will continue to return it to our shareholders",
+          "reason": "Reaffirmed capital return policy."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "During the quarter, we returned over $29 billion to shareholders",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "if we have excess cash, we will continue to return it to our shareholders",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    }
+  ],
+  "risks": [
+    {
+      "category": "Demand",
+      "description": "Management declined to give color on iPhone growth or whether product revenue could decline in the December quarter, and noted the cycle is very early; demand visibility is limited beyond the current quarter.",
+      "severity": "medium",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching.",
+          "reason": "CFO framing the early-cycle uncertainty when pressed on possible product revenue decline."
+        },
+        {
+          "quote": "We're not projecting, beyond the current quarter obviously. We just don't do that.",
+          "reason": "CEO declines to project demand beyond the current quarter."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "We're very early in the cycle, very early in the cycle with a lot of new products and features that that we are launching.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "We're not projecting, beyond the current quarter obviously. We just don't do that.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Supply Chain",
+      "description": "iPhone 16 Pro and Pro Max were supply-constrained in October, and management does not yet expect to be out of constraint until a later point, creating near-term supply risk to iPhone revenue.",
+      "severity": "medium",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "we've been constrained in October on the Pro and the Pro Max",
+          "reason": "Explicit acknowledgment of supply constraint on Pro models."
+        },
+        {
+          "quote": "we believe that soon we'll be out of constraint",
+          "reason": "Constraint is not yet resolved, indicating ongoing supply risk."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "we've been constrained in October on the Pro and the Pro Max",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we believe that soon we'll be out of constraint",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Margins",
+      "description": "Memory costs (NAND and DRAM) are rising into the December quarter while most other commodities decline, a headwind to gross margin that partially offsets tailwinds; guided gross margin of 46% to 47%.",
+      "severity": "medium",
+      "confidence": 0.55,
+      "evidence": [
+        {
+          "quote": "while NAND and DRAM increased during the course of the September quarter and we expect them to increase during the December quarter",
+          "reason": "Rising memory costs are a cost headwind to margins."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "while NAND and DRAM increased during the course of the September quarter and we expect them to increase during the December quarter",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Regulatory",
+      "description": "Ongoing DOJ case related to the Google revenue-sharing arrangement creates uncertainty around Safari-related economics; management declined to speculate on outcomes.",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "quote": "It's an ongoing case, and I will save that for another day.",
+          "reason": "Management deflected a question on potential outcomes of the legal case."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "It's an ongoing case, and I will save that for another day.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Macro/Trade",
+      "description": "Potential tariffs after the election cycle are a possible cost or supply risk; management declined to address mitigation.",
+      "severity": "medium",
+      "confidence": 0.45,
+      "evidence": [
+        {
+          "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+          "reason": "Deflection on tariff preparedness signals an unquantified trade risk."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "I wouldn't want to speculate about those sorts of things. And so, I'm going to punt on that one.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Competition/China",
+      "description": "China performance was roughly flat year-over-year, and management attributed improvement largely to FX rather than underlying demand; stimulus impact unclear.",
+      "severity": "medium",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "quote": "If you look at how we did for the quarter, we were relatively flat year-over-year.",
+          "reason": "Flat China revenue indicates weak demand in a key market."
+        },
+        {
+          "quote": "I'm not an economist and don't want to ad lib on the effect of it.",
+          "reason": "Management did not give a view on stimulus benefits."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "If you look at how we did for the quarter, we were relatively flat year-over-year.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "I'm not an economist and don't want to ad lib on the effect of it.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "category": "Execution/Leadership",
+      "description": "CFO transition: Luca Maestri's final call and incoming CFO Kevan Parekh introduce a leadership change risk.",
+      "severity": "low",
+      "confidence": 0.4,
+      "evidence": [
+        {
+          "quote": "this will be the final time he's joining our call",
+          "reason": "Leadership transition noted by management."
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "this will be the final time he's joining our call",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    }
+  ],
+  "catalysts": [
+    {
+      "description": "December rollout of additional Apple Intelligence features (more powerful Writing Tools, visual intelligence, ChatGPT integration) and localized English for UK, Australia, and Canada",
+      "horizon": "near-term",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "quote": "we look forward to additional intelligence features in December, with even more powerful Writing Tools, a new visual intelligence experience that builds on Apple Intelligence, and ChatGPT integration",
+          "reason": "Management explicitly lays out a dated December feature release as the next software milestone"
+        },
+        {
+          "quote": "we'll bring localized English to several countries that include the UK, Australia, and Canada",
+          "reason": "Confirms geographic expansion of Apple Intelligence within the near-term window"
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "we look forward to additional intelligence features in December, with even more powerful Writing Tools, a new visual intelligence experience that builds on Apple Intelligence, and ChatGPT integration",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we'll bring localized English to several countries that include the UK, Australia, and Canada",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "description": "Apple Intelligence language expansion with more languages planned starting in April (calendar 2025), extending the feature rollout over the year",
+      "horizon": "1-2 quarters",
+      "confidence": 0.65,
+      "evidence": [
+        {
+          "quote": "And then, as we turn the corner to '25, we'll have more languages rolling out, starting in April as well and more features as well.",
+          "reason": "Gives a specific timing for the next wave of language availability"
+        },
+        {
+          "quote": "we'll add more in April and then more as we step through the year",
+          "reason": "Indicates a staged rollout continuing through the year"
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "And then, as we turn the corner to '25, we'll have more languages rolling out, starting in April as well and more features as well.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we'll add more in April and then more as we step through the year",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "description": "December quarter guidance implies low- to mid-single-digit revenue growth, Services double-digit growth, and gross margin of 46% to 47%, with supply constraints on iPhone 16 Pro/Pro Max expected to ease",
+      "horizon": "near-term",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "We expect our December quarter total company revenue to grow low- to mid-single digits year-over-year.",
+          "reason": "Explicit next-quarter revenue guidance serving as a near-term checkpoint"
+        },
+        {
+          "quote": "we believe that soon we'll be out of constraint",
+          "reason": "Management expects iPhone 16 Pro constraints to resolve, a potential demand-supply catalyst"
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "We expect our December quarter total company revenue to grow low- to mid-single digits year-over-year.",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "we believe that soon we'll be out of constraint",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "description": "Ongoing capital return program with $0.25 per share quarterly dividend declared and $25 billion of buybacks in the September quarter",
+      "horizon": "near-term",
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "quote": "today, our Board of Directors has declared a cash dividend of $0.25 per share of common stock payable on November 14, 2024",
+          "reason": "Concrete dividend declaration with payment date"
+        },
+        {
+          "quote": "$25 billion through open market repurchases of 112 million Apple shares",
+          "reason": "Quantifies the pace of repurchases supporting shareholder returns"
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "today, our Board of Directors has declared a cash dividend of $0.25 per share of common stock payable on November 14, 2024",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "$25 billion through open market repurchases of 112 million Apple shares",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    },
+    {
+      "description": "Services growth momentum, with management expecting continued double-digit growth and recurring revenue growing faster than transactional revenue",
+      "horizon": "1y+",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "quote": "the recurring portion is growing faster than the transactional one",
+          "reason": "Structural shift toward recurring Services revenue supports longer-term growth"
+        },
+        {
+          "quote": "We expect Services revenue to grow double-digits at a rate similar to what we reported in the fiscal year 2024.",
+          "reason": "Forward Services guidance tied to fiscal 2024 growth"
+        }
+      ],
+      "_quote_checks": [
+        {
+          "quote": "the recurring portion is growing faster than the transactional one",
+          "status": "exact",
+          "score": 1.0
+        },
+        {
+          "quote": "We expect Services revenue to grow double-digits at a rate similar to what we reported in the fiscal year 2024.",
+          "status": "exact",
+          "score": 1.0
+        }
+      ]
+    }
+  ],
+  "trade_hypothesis": "Upside re-rating would require that Apple Intelligence adoption (the reported 18.1 adoption pace, about twice that of 17.1) converts into iPhone 16 upgrades once Pro supply normalizes, that December-quarter revenue lands at or above the top of the low- to mid-single-digit guide, and that Services keeps compounding at double digits with recurring revenue outgrowing transactional. Gross margin holding at 46% to 47% despite rising NAND and DRAM costs would support this. Downside re-rating would require iPhone demand to disappoint, with China flat-to-weak on an underlying basis rather than FX-driven, supply constraints persisting, memory costs compressing margins, or the Google/DOJ, tariff, or CFO-transition uncertainties turning into concrete headwinds. Management's refusal to project beyond the current quarter means the next print is the key checkpoint for either case.",
+  "overall_confidence": 0.6,
+  "_metrics": {
+    "items": 23,
+    "grounding_rate": 1.0,
+    "ungrounded_items": 0,
+    "citation_coverage": 1.0,
+    "support_rate": 0.43478260869565216,
+    "unsupported_items": 1
+  },
+  "_run": {
+    "run_id": "86b67d39a4ac",
+    "model": "claude-haiku-5-5",
+    "total_cost_usd": 0.007003265,
+    "latency_ms": 28524,
+    "total_input_tokens": 77153,
+    "total_output_tokens": 6976
+  }
+}

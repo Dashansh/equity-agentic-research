@@ -1,0 +1,31 @@
+# Everything here stays out of the image (smaller, faster builds; no local data or secrets inside).
+
+# Local environments, caches, VCS
+.venv
+.git
+__pycache__
+*.pyc
+.pytest_cache
+.playwright-mcp
+.superpowers
+.vscode
+.idea
+
+# Local data and logs (the container gets fresh ones on a volume)
+data/
+logs
+out.json
+
+# Secrets
+.env
+secrets/
+
+# Not needed at runtime
+tests/
+docs/
+.github/
+k8s/
+infra/
+commands.txt
+Dockerfile
+.dockerignore

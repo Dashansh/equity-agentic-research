@@ -1,0 +1,13 @@
+# Local overlay (kind): the base, with the image pointed at the one you built and loaded into kind.
+#   docker build -t equity-research:dev .
+#   kind load docker-image equity-research:dev --name equity
+#   kubectl apply -k k8s/overlays/local
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../base
+
+images:
+  - name: equity-research   # matches `image:` in base/deployment.yaml
+    newTag: dev

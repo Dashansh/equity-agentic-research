@@ -1,0 +1,54 @@
+Company: AlphaTech Inc.
+Ticker: ATCH
+Quarter: Q4 2025 Earnings Call
+Date: January 28, 2026
+
+---
+
+Operator:
+Good afternoon, and welcome to AlphaTech’s fourth quarter 2025 earnings conference call. 
+All participants will be in listen-only mode until the question-and-answer session. 
+As a reminder, this call is being recorded.
+
+I would now like to turn the call over to John Miller, Chief Executive Officer.
+
+---
+
+John Miller – CEO:
+Thank you, operator, and thank you all for joining us today.
+
+We closed the fourth quarter with revenue of $2.45 billion, representing year-over-year growth of 8%, driven primarily by continued strength in our cloud infrastructure and enterprise software segments. Demand remained resilient across North America and Europe, although we did see some moderation in Asia-Pacific due to macroeconomic headwinds.
+
+Gross margin for the quarter was 61.2%, down approximately 120 basis points year-over-year, reflecting higher input costs and incremental investments in AI infrastructure. Despite this, we remain confident in our long-term margin profile as pricing actions and operational efficiencies begin to take hold.
+
+Looking ahead, we are raising our full-year 2026 revenue guidance to a range of $9.8 to $10.1 billion, up from our prior outlook of $9.6 to $9.9 billion. We expect mid-single-digit growth in the first half of the year, with acceleration in the back half driven by new product launches and expanded customer adoption.
+
+---
+
+Sarah Chen – Chief Financial Officer:
+Thanks, John.
+
+Operating expenses increased 11% year-over-year, largely due to higher R&D spend as we continue to invest in generative AI capabilities and platform modernization. We believe these investments are critical to maintaining our competitive positioning.
+
+Free cash flow for the quarter was $420 million, up 6% year-over-year. During the quarter, we repurchased $250 million of common stock under our existing authorization, reflecting our continued commitment to returning capital to shareholders.
+
+From a balance sheet perspective, we ended the quarter with $3.1 billion in cash and equivalents and net leverage of 1.4x EBITDA, providing ample flexibility for strategic investments and opportunistic capital returns.
+
+---
+
+John Miller – CEO:
+Before we move to Q&A, I want to highlight a few near-term priorities. First, we plan to launch our next-generation AI-enabled analytics platform in the second quarter of 2026. Second, we are actively monitoring regulatory developments in the EU related to data privacy, which could impact certain enterprise deployments later this year.
+
+Overall, while we remain cautious given the macro environment, we are encouraged by customer demand trends and believe we are well positioned to deliver sustainable growth.
+
+---
+
+Operator:
+Thank you. We will now begin the question-and-answer session.
+
+[Q&A omitted for brevity]
+
+---
+
+Safe Harbor Statement:
+This call contains forward-looking statements that involve risks and uncertainties...

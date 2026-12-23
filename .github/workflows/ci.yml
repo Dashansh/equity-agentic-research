@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Unit tests use a fake LLM client: no API key, no network, no spend.
+      - run: python -m pytest tests -q
+
+  # Build the image and push it to Amazon ECR. Only on pushes to main, and only if tests passed.
+  build:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # lets the job request a GitHub OIDC token (proof of "I am this repo, on main")
+      contents: read    # needed by actions/checkout
+    outputs:
+      image: ${{ steps.meta.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Trade the OIDC token for short-lived AWS credentials by assuming the IAM role.
+      # No AWS keys are stored in GitHub; the role's trust policy only accepts this repo's main branch.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          # Don't mask the account ID: the image address contains it, and GitHub drops job outputs
+          # that contain masked values (the deploy job later needs that address). It is not a secret.
+          mask-aws-account-id: false
+
+      # docker login to ECR (uses the credentials from the previous step).
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # Image address: <account>.dkr.ecr.<region>.amazonaws.com/equity-research:<git commit SHA>
+      - id: meta
+        run: echo "image=${{ steps.ecr.outputs.registry }}/${{ vars.ECR_REPOSITORY }}:${{ github.sha }}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push
+        run: |
+          docker build -t "${{ steps.meta.outputs.image }}" .
+          docker push "${{ steps.meta.outputs.image }}"

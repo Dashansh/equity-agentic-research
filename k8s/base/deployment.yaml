@@ -1,0 +1,104 @@
+# Deployment: "keep this many pods of this template running, and update them this way."
+# Docs: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: equity-app
+  labels:
+    app: equity-app
+spec:
+  # One pod: SQLite allows only one writer, and the ReadWriteOnce disk attaches to one node.
+  replicas: 1
+
+  # Recreate: stop the old pod, THEN start the new one. The default (RollingUpdate) starts the new
+  # pod first, which would wait forever for the disk the old pod still holds. Cost: a few seconds of
+  # downtime per deploy, which is fine for a one-user app.
+  strategy:
+    type: Recreate
+
+  # Which pods this Deployment owns: those labelled app: equity-app. (Can't be changed later.)
+  selector:
+    matchLabels:
+      app: equity-app
+
+  # Everything under `template` describes the pods this Deployment creates.
+  template:
+    metadata:
+      labels:
+        # Stamp each pod with the label the selector above AND the Service look for.
+        app: equity-app
+    spec:
+      # Pod-level security. Must match the user baked into the Dockerfile (UID/GID 10001).
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        # Kubernetes makes the mounted disk writable by this group. Without it a fresh disk is
+        # owned by root and SQLite can't create app.db (unlike Docker, which copied the image's
+        # folder ownership into the new volume).
+        fsGroup: 10001
+
+      containers:
+        - name: app
+          # The overlay replaces this with the real image + tag (kind: equity-research:dev; EKS: ECR).
+          image: equity-research
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8501
+
+          env:
+            - name: EQUITY_DB_PATH
+              value: /app/data/app.db
+            - name: EQUITY_LOG_STDOUT
+              value: "1"
+            # From the Secret "anthropic" (created by hand, never in git). Same job as `-e ANTHROPIC_API_KEY`.
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: anthropic
+                  key: ANTHROPIC_API_KEY
+
+          # Probes: how Kubernetes knows the app is OK. All three call Streamlit's health endpoint.
+          # Docs: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+          #   startupProbe   - "has it finished starting?" Other probes wait until this passes.
+          #                    A generous budget so a slow first launch isn't killed.
+          #   readinessProbe - "can it take traffic right now?" If not, the Service stops sending it requests.
+          #   livenessProbe  - "is it stuck?" If it fails repeatedly, Kubernetes restarts the container.
+          startupProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 36   # 36 checks x 5s = up to 180s to start
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+
+          # requests = what the scheduler reserves for this pod on a node;
+          # limits   = the ceiling (going over the memory limit gets the container killed: "OOMKilled").
+          resources:
+            requests:
+              cpu: 250m        # a quarter of one CPU core
+              memory: 512Mi
+            limits:
+              memory: 1Gi
+
+          volumeMounts:
+            # The pod volume "data" appears inside the container at /app/data (where app.db lives).
+            - name: data
+              mountPath: /app/data
+
+      volumes:
+        # The pod volume "data" is backed by the PersistentVolumeClaim from pvc.yaml.
+        - name: data
+          persistentVolumeClaim:
+            claimName: equity-data

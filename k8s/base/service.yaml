@@ -1,0 +1,20 @@
+# Service: a stable name + port in front of the pods. Pods come and go (new IPs each time);
+# the Service "equity-app" always routes to whichever pods currently match its selector.
+# Docs: https://kubernetes.io/docs/concepts/services-networking/service/
+apiVersion: v1
+kind: Service
+metadata:
+  name: equity-app
+  labels:
+    app: equity-app
+spec:
+  # ClusterIP: reachable only from inside the cluster. No outside access at all; we reach it from
+  # the laptop with `kubectl port-forward`. (NodePort / LoadBalancer would expose it outside.)
+  type: ClusterIP
+  # Route to every pod carrying this label (set in deployment.yaml's pod template).
+  selector:
+    app: equity-app
+  ports:
+    - name: http
+      port: 8501        # what the Service listens on
+      targetPort: http  # the container port named "http" in deployment.yaml (8501)

@@ -1,0 +1,15 @@
+# PersistentVolumeClaim: "I need a disk." Kubernetes finds or creates one (on kind: a folder on the
+# node; on EKS: a real EBS disk). Same role as `docker volume create equity-data`.
+# Docs: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: equity-data
+spec:
+  # ReadWriteOnce: read-write, attached to ONE node at a time. That's all an EBS disk can do.
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi   # gibibytes (1Gi = 1024^3 bytes)
+  # No storageClassName here on purpose: kind uses its default class; the EKS overlay sets gp3.
